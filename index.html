@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERTECCO — Executive Search &amp; Career Representation</title>
+  <meta name="description" content="We represent the talent. We find the talent. You win either way. Boutique executive search and career representation for VP through C-suite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       RESET & BASE
+       ============================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: #0A0A0F;
+      color: #F0EDE8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: #C9A84C;
+      color: #0A0A0F;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ============================================
+       UTILITY CLASSES
+       ============================================ */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-bottom: 2rem;
+    }
+
+    .section-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1;
+      color: #F0EDE8;
+      margin-bottom: 2rem;
+    }
+
+    .muted {
+      color: #8A8FA8;
+    }
+
+    .accent {
+      color: #C9A84C;
+    }
+
+    /* Scroll-triggered animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       GRAIN OVERLAY
+       ============================================ */
+    .grain-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    /* ============================================
+       NAVIGATION
+       ============================================ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.25rem 0;
+      transition: background 0.35s ease, backdrop-filter 0.35s ease, padding 0.35s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+    }
+
+    .nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #F0EDE8;
+    }
+
+    .nav-logo span {
+      color: #C9A84C;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #8A8FA8;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #F0EDE8;
+    }
+
+    .nav-cta {
+      display: inline-block;
+      padding: 0.65rem 1.5rem;
+      background: #C9A84C;
+      color: #0A0A0F;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-cta:hover {
+      background: #F0EDE8;
+      color: #0A0A0F;
+    }
+
+    /* Mobile Menu Toggle */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #F0EDE8;
+      transition: all 0.3s ease;
+    }
+
+    .nav-toggle.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ============================================
+       HERO
+       ============================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 0 4rem;
+      overflow: hidden;
+    }
+
+    /* Diagonal accent line */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -5%;
+      width: 1px;
+      height: 140%;
+      background: linear-gradient(to bottom, transparent, #C9A84C, transparent);
+      opacity: 0.15;
+      transform: rotate(-15deg);
+    }
+
+    /* Large faded letterform */
+    .hero-bg-letter {
+      position: absolute;
+      top: 50%;
+      right: -5%;
+      transform: translateY(-50%);
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(20rem, 40vw, 50rem);
+      color: rgba(201, 168, 76, 0.03);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      line-height: 1.05;
+      margin-bottom: 2rem;
+    }
+
+    .hero-headline .line {
+      display: block;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: heroReveal 0.7s ease forwards;
+    }
+
+    .hero-headline .line:nth-child(2) { animation-delay: 0.15s; }
+    .hero-headline .line:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      color: #8A8FA8;
+      max-width: 600px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.5s forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-sub {
+      transform: translateY(20px);
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.7s forwards;
+      transform: translateY(20px);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      background: #C9A84C;
+      color: #0A0A0F;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: #F0EDE8;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      background: transparent;
+      color: #F0EDE8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(240, 237, 232, 0.25);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: #C9A84C;
+      color: #C9A84C;
+      transform: translateY(-2px);
+    }
+
+    /* Ticker Bar */
+    .ticker {
+      margin-top: 6rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(240, 237, 232, 0.08);
+      border-bottom: 1px solid rgba(240, 237, 232, 0.08);
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.9s forwards;
+      transform: translateY(20px);
+    }
+
+    .ticker-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .ticker-item {
+      font-size: 0.85rem;
+      color: #8A8FA8;
+      white-space: nowrap;
+    }
+
+    .ticker-item strong {
+      color: #C9A84C;
+      font-weight: 700;
+    }
+
+    /* ============================================
+       ABOUT
+       ============================================ */
+    .about {
+      padding: 8rem 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-body p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #b0aead;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-body p em {
+      font-style: normal;
+      color: #F0EDE8;
+      font-weight: 500;
+    }
+
+    .mandate-split {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 0;
+      margin-top: 3rem;
+    }
+
+    .mandate-col {
+      padding: 2rem;
+    }
+
+    .mandate-divider {
+      background: linear-gradient(to bottom, transparent, #C9A84C, transparent);
+      opacity: 0.3;
+    }
+
+    .mandate-col h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-bottom: 1.25rem;
+    }
+
+    .mandate-col ul {
+      list-style: none;
+    }
+
+    .mandate-col li {
+      font-size: 0.9rem;
+      color: #8A8FA8;
+      padding: 0.5rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .mandate-col li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: #C9A84C;
+    }
+
+    /* ============================================
+       HOW IT WORKS
+       ============================================ */
+    .how-it-works {
+      padding: 8rem 0;
+      background: #060B1A;
+    }
+
+    .how-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .how-card {
+      background: rgba(30, 36, 51, 0.5);
+      border: 1px solid rgba(240, 237, 232, 0.06);
+      padding: 3rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .how-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, #C9A84C, transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .how-card:hover {
+      border-color: rgba(201, 168, 76, 0.2);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .how-card:hover::before {
+      opacity: 1;
+    }
+
+    .how-card-icon {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      color: #C9A84C;
+    }
+
+    .how-card-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-bottom: 1rem;
+    }
+
+    .how-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .how-card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #8A8FA8;
+      margin-bottom: 1.5rem;
+    }
+
+    .how-card .fee-note {
+      font-size: 0.8rem;
+      color: #6b7080;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(240, 237, 232, 0.06);
+    }
+
+    .how-card .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #C9A84C;
+      margin-top: 1.5rem;
+      transition: gap 0.25s ease;
+    }
+
+    .how-card .card-cta:hover {
+      gap: 0.75rem;
+    }
+
+    /* ============================================
+       SERVICES
+       ============================================ */
+    .services {
+      padding: 8rem 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: rgba(30, 36, 51, 0.3);
+      border: 1px solid rgba(240, 237, 232, 0.06);
+      padding: 2.5rem 2rem;
+      transition: all 0.25s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(201, 168, 76, 0.15);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .service-icon {
+      font-size: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-card h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: #8A8FA8;
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       FOUNDER
+       ============================================ */
+    .founder {
+      padding: 8rem 0;
+      background: #060B1A;
+      overflow: hidden;
+    }
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .founder-image-wrapper {
+      position: relative;
+    }
+
+    .founder-image-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      z-index: 0;
+    }
+
+    .founder-image-wrapper img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: grayscale(20%) contrast(1.05);
+      transition: filter 0.4s ease;
+    }
+
+    .founder-image-wrapper:hover img {
+      filter: grayscale(0%) contrast(1);
+    }
+
+    .founder-content .founder-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .founder-content .founder-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-bottom: 2rem;
+    }
+
+    .founder-content p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #b0aead;
+      margin-bottom: 1.25rem;
+    }
+
+    .founder-content p em {
+      font-style: normal;
+      color: #F0EDE8;
+      font-weight: 500;
+    }
+
+    .founder-quote {
+      margin-top: 2rem;
+      padding-left: 1.5rem;
+      border-left: 2px solid #C9A84C;
+    }
+
+    .founder-quote p {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: #F0EDE8 !important;
+      line-height: 1.6;
+    }
+
+    .founder-lifestyle {
+      margin-top: 4rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .founder-lifestyle img {
+      width: auto;
+      max-width: 480px;
+      height: auto;
+      max-height: 700px;
+      object-fit: contain;
+      filter: contrast(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .founder-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .founder-image-wrapper {
+        max-width: 320px;
+      }
+
+      .founder-lifestyle img {
+        max-width: 85%;
+        max-height: 500px;
+      }
+    }
+
+    /* ============================================
+       INDUSTRIES
+       ============================================ */
+    .industries {
+      padding: 8rem 0;
+      background: #060B1A;
+    }
+
+    .industries-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .industry-tag {
+      padding: 0.75rem 1.75rem;
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #F0EDE8;
+      transition: all 0.25s ease;
+      cursor: default;
+    }
+
+    .industry-tag:hover {
+      background: rgba(201, 168, 76, 0.1);
+      border-color: #C9A84C;
+      color: #C9A84C;
+    }
+
+    .industries-note {
+      font-size: 0.9rem;
+      color: #6b7080;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* ============================================
+       PROCESS
+       ============================================ */
+    .process {
+      padding: 8rem 0;
+    }
+
+    .process-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 3rem;
+      margin-top: 2rem;
+      border-bottom: 1px solid rgba(240, 237, 232, 0.08);
+    }
+
+    .process-tab {
+      padding: 1rem 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8A8FA8;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.25s ease;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .process-tab.active {
+      color: #C9A84C;
+      border-bottom-color: #C9A84C;
+    }
+
+    .process-tab:hover {
+      color: #F0EDE8;
+    }
+
+    .process-content {
+      display: none;
+    }
+
+    .process-content.active {
+      display: block;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(240, 237, 232, 0.06);
+      align-items: start;
+    }
+
+    .process-step:last-child {
+      border-bottom: none;
+    }
+
+    .step-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      color: rgba(201, 168, 76, 0.2);
+      line-height: 1;
+    }
+
+    .step-content h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-content p {
+      font-size: 0.95rem;
+      color: #8A8FA8;
+      line-height: 1.7;
+    }
+
+    /* ============================================
+       RESULTS
+       ============================================ */
+    .results {
+      padding: 8rem 0;
+      background: #060B1A;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+      margin-bottom: 5rem;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      color: #C9A84C;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #8A8FA8;
+      line-height: 1.5;
+    }
+
+    /* ============================================
+       TESTIMONIALS
+       ============================================ */
+    .testimonials {
+      padding: 4rem 0 8rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .testimonial-card {
+      background: rgba(30, 36, 51, 0.3);
+      border: 1px solid rgba(240, 237, 232, 0.06);
+      padding: 2.5rem;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: 'DM Serif Display', serif;
+      font-size: 4rem;
+      color: rgba(201, 168, 76, 0.15);
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+
+    .testimonial-card blockquote {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #b0aead;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-card cite {
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8A8FA8;
+      display: block;
+    }
+
+    .testimonial-card cite strong {
+      color: #F0EDE8;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* ============================================
+       CONTACT
+       ============================================ */
+    .contact {
+      padding: 8rem 0;
+      background: #060B1A;
+    }
+
+    .section-image {
+      background: #060B1A;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 0;
+    }
+
+    .section-image img {
+      width: auto;
+      max-width: 500px;
+      height: auto;
+      max-height: 700px;
+      object-fit: contain;
+    }
+
+    @media (max-width: 768px) {
+      .section-image img {
+        max-width: 85%;
+        max-height: 500px;
+      }
+    }
+
+    .contact-image {
+      margin-top: 3rem;
+      margin-bottom: 3rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .contact-image img {
+      width: auto;
+      max-width: 480px;
+      height: auto;
+      max-height: 600px;
+      object-fit: contain;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 0;
+    }
+
+    .contact-info p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #8A8FA8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-details {
+      list-style: none;
+    }
+
+    .contact-details li {
+      padding: 0.75rem 0;
+      font-size: 0.95rem;
+      color: #8A8FA8;
+    }
+
+    .contact-details li a {
+      color: #C9A84C;
+      transition: color 0.25s ease;
+    }
+
+    .contact-details li a:hover {
+      color: #F0EDE8;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8A8FA8;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: rgba(30, 36, 51, 0.5);
+      border: 1px solid rgba(240, 237, 232, 0.1);
+      color: #F0EDE8;
+      padding: 1rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.25s ease;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #C9A84C;
+    }
+
+    .form-group input.error,
+    .form-group textarea.error {
+      border-color: #e74c3c;
+    }
+
+    .form-group .error-msg {
+      font-size: 0.8rem;
+      color: #e74c3c;
+      display: none;
+    }
+
+    .form-group .error-msg.visible {
+      display: block;
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 1.5rem;
+      padding-top: 0.25rem;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #8A8FA8;
+    }
+
+    .radio-option input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(240, 237, 232, 0.2);
+      border-radius: 50%;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.25s ease;
+    }
+
+    .radio-option input[type="radio"]:checked {
+      border-color: #C9A84C;
+    }
+
+    .radio-option input[type="radio"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #C9A84C;
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem 2.5rem;
+      background: #C9A84C;
+      color: #0A0A0F;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      align-self: flex-start;
+    }
+
+    .btn-submit:hover {
+      background: #F0EDE8;
+      transform: translateY(-2px);
+    }
+
+    .form-success {
+      display: none;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .form-success.visible {
+      display: block;
+    }
+
+    .form-success h4 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-success p {
+      color: #8A8FA8;
+      font-size: 0.95rem;
+    }
+
+    /* Trusted By */
+    .trusted-by {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(240, 237, 232, 0.06);
+    }
+
+    .trusted-by p {
+      font-size: 0.8rem;
+      color: #6b7080;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .trusted-logos {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .trusted-logos span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(240, 237, 232, 0.15);
+      letter-spacing: 0.1em;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      padding: 4rem 0 2rem;
+      border-top: 1px solid rgba(240, 237, 232, 0.06);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .nav-logo {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: #6b7080;
+      font-style: italic;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      justify-content: center;
+      list-style: none;
+    }
+
+    .footer-nav a {
+      font-size: 0.85rem;
+      color: #8A8FA8;
+      transition: color 0.25s ease;
+    }
+
+    .footer-nav a:hover {
+      color: #C9A84C;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .footer-social a {
+      color: #8A8FA8;
+      font-size: 0.85rem;
+      transition: color 0.25s ease;
+    }
+
+    .footer-social a:hover {
+      color: #C9A84C;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(240, 237, 232, 0.06);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: #6b7080;
+    }
+
+    .footer-bottom a {
+      color: #6b7080;
+      transition: color 0.25s ease;
+    }
+
+    .footer-bottom a:hover {
+      color: #8A8FA8;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(10, 10, 15, 0.97);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        z-index: 999;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        font-size: 1.25rem;
+      }
+
+      .nav-toggle {
+        display: flex;
+        z-index: 1001;
+      }
+
+      .hero-headline {
+        font-size: clamp(2.25rem, 8vw, 3.5rem);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .mandate-split {
+        grid-template-columns: 1fr;
+      }
+
+      .mandate-divider {
+        display: none;
+      }
+
+      .how-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .ticker-inner {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+      }
+
+      .footer-social {
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .process-tabs {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .process-tab {
+        text-align: left;
+      }
+    }
+
+    /* ============================================
+       PASSWORD GATE
+       ============================================ */
+    .pw-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #0A0A0F;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .pw-gate.hidden {
+      display: none;
+    }
+
+    .pw-gate .pw-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #F0EDE8;
+    }
+
+    .pw-gate .pw-logo span {
+      color: #C9A84C;
+    }
+
+    .pw-gate p {
+      font-size: 0.85rem;
+      color: #8A8FA8;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .pw-form {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .pw-form input {
+      background: rgba(30, 36, 51, 0.5);
+      border: 1px solid rgba(240, 237, 232, 0.1);
+      color: #F0EDE8;
+      padding: 0.85rem 1.25rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      width: 260px;
+      transition: border-color 0.25s ease;
+    }
+
+    .pw-form input:focus {
+      border-color: #C9A84C;
+    }
+
+    .pw-form input.pw-error {
+      border-color: #e74c3c;
+      animation: pwShake 0.4s ease;
+    }
+
+    @keyframes pwShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .pw-form button {
+      padding: 0.85rem 1.5rem;
+      background: #C9A84C;
+      color: #0A0A0F;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .pw-form button:hover {
+      background: #F0EDE8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Password Gate -->
+  <div class="pw-gate" id="pwGate">
+    <div class="pw-logo">VERTEC<span>CO</span></div>
+    <p>This site is currently under development</p>
+    <form class="pw-form" id="pwForm" onsubmit="return checkPassword(event)">
+      <input type="password" id="pwInput" placeholder="Enter password" autocomplete="off" autofocus>
+      <button type="submit">Enter</button>
+    </form>
+  </div>
+
+  <!-- Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="#hero" class="nav-logo">VERTEC<span>CO</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" onclick="closeNav()">About</a></li>
+        <li><a href="#how-it-works" onclick="closeNav()">How It Works</a></li>
+        <li><a href="#services" onclick="closeNav()">Services</a></li>
+        <li><a href="#industries" onclick="closeNav()">Industries</a></li>
+        <li><a href="#results" onclick="closeNav()">Results</a></li>
+        <li><a href="#contact" onclick="closeNav()"><span class="nav-cta">Start a Conversation</span></a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-letter" aria-hidden="true">V</div>
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-headline">
+            <span class="line">The search firm</span>
+            <span class="line">that works for</span>
+            <span class="line"><em class="accent">both sides</em> of the table.</span>
+          </h1>
+          <p class="hero-sub">
+            We find exceptional executives for companies.<br>
+            We represent exceptional executives for themselves.<br>
+            One firm. Two mandates. Zero conflict.
+          </p>
+          <div class="hero-ctas">
+            <a href="#services" class="btn-primary">Hire an Executive &rarr;</a>
+            <a href="#services" class="btn-secondary">Represent My Career &rarr;</a>
+          </div>
+        </div>
+        <div class="ticker">
+          <div class="ticker-inner">
+            <span class="ticker-item"><strong>42</strong> placements in 2024 <!-- [PLACEHOLDER] --></span>
+            <span class="ticker-item"><strong>$180K</strong> avg. compensation secured <!-- [PLACEHOLDER] --></span>
+            <span class="ticker-item"><strong>91%</strong> client retention <!-- [PLACEHOLDER] --></span>
+            <span class="ticker-item"><strong>18</strong> industries served <!-- [PLACEHOLDER] --></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div>
+            <p class="section-label">01 &mdash; Why We're Different</p>
+            <h2 class="section-headline">Traditional search firms have a loyalty problem.</h2>
+          </div>
+          <div class="about-body">
+            <p>When a search firm is paid by the employer, they work for the employer. The candidate is a commodity&thinsp;&mdash;&thinsp;a resume in a stack.</p>
+            <p>When a career coach charges you by the hour, they have no skin in the game. They get paid whether you land or not.</p>
+            <p><em>We built a firm that fixes this.</em> Whether we're hired by a company to fill a role, or hired by an executive to represent their next move&thinsp;&mdash;&thinsp;whoever we work for, they get our full loyalty. That's the model. That's the difference.</p>
+          </div>
+        </div>
+        <div class="mandate-split reveal">
+          <div class="mandate-col">
+            <h4>Employer Mandate</h4>
+            <ul>
+              <li>Retained by the company</li>
+              <li>Accountable to hiring metrics</li>
+              <li>We source, vet, and close</li>
+              <li>Our fee = your successful hire</li>
+            </ul>
+          </div>
+          <div class="mandate-divider"></div>
+          <div class="mandate-col">
+            <h4>Executive Mandate</h4>
+            <ul>
+              <li>Retained by the candidate</li>
+              <li>Accountable to your career goals</li>
+              <li>We position, target, and negotiate</li>
+              <li>Our fee = your successful landing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder -->
+    <section class="founder" id="founder">
+      <div class="container">
+        <p class="section-label reveal">The Founder</p>
+        <div class="founder-grid">
+          <div class="founder-image-wrapper reveal">
+            <img src="IMG_9910.jpeg" alt="Tracey McCotter — Founder &amp; Managing Partner, VERTECCO" loading="lazy">
+          </div>
+          <div class="founder-content reveal">
+            <h2 class="founder-name">Tracey McCotter</h2>
+            <p class="founder-title">Founder &amp; Managing Partner</p>
+            <p>Over a decade inside the talent machine&thinsp;&mdash;&thinsp;from <em>Anduril Industries</em> and <em>BAE Systems</em> to executive search firms and high-growth startups&thinsp;&mdash;&thinsp;Tracey has recruited across defense, aerospace, technology, and consumer industries. She's filled roles from staff engineer to director level, negotiated hundreds of offers, and built talent pipelines for some of the most demanding organizations in the country.</p>
+            <p>But the deeper she got, the clearer the problem became: <em>the industry serves the company that writes the check, not the person whose career is on the line.</em> Candidates were commodities. Coaches had no skin in the game. Nobody was truly in the executive's corner.</p>
+            <p>VERTECCO is her answer. A firm built on the recruiting discipline she honed at BAE and Anduril, the executive search instincts she sharpened at Executive Peeps, and a conviction that <em>both sides of the table deserve real representation.</em></p>
+            <p>A University of Cincinnati graduate in Human Resource Development, Certified Diversity &amp; Inclusion Recruiter, and Lean Six Sigma practitioner&thinsp;&mdash;&thinsp;Tracey operates from San Diego with a network that reaches nationwide.</p>
+            <div class="founder-quote">
+              <p>"I spent years watching brilliant people get undervalued by a system that wasn't built for them. So I built one that is."</p>
+            </div>
+          </div>
+        </div>
+        <div class="founder-lifestyle reveal">
+          <img src="IMG_0594.jpeg" alt="Tracey McCotter in Manhattan" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="container">
+        <p class="section-label reveal">02 &mdash; Two Ways to Work With Us</p>
+        <h2 class="section-headline reveal">Choose your side of the table.</h2>
+        <div class="how-cards">
+          <div class="how-card reveal">
+            <div class="how-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            </div>
+            <p class="how-card-label">Employer Search</p>
+            <h3>We find the leader you can't find on your own.</h3>
+            <p>Retained and hybrid search for VP through Board-level roles. We go beyond the active market&thinsp;&mdash;&thinsp;mapping passive candidates who aren't on LinkedIn, aren't taking calls, and aren't accessible to your internal team.</p>
+            <div class="fee-note">Retained &middot; Contingency &middot; Hybrid engagements available</div>
+            <a href="#contact" class="card-cta">Start a Search &rarr;</a>
+          </div>
+          <div class="how-card reveal">
+            <div class="how-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <p class="how-card-label">Career Representation</p>
+            <h3>You hired an agent for your home sale. Why not for your career?</h3>
+            <p>We work exclusively for you&thinsp;&mdash;&thinsp;not the companies hiring. We position your brand, target the right opportunities, negotiate on your behalf, and guide every stage of your career move. Flat-fee and success-based options available.</p>
+            <div class="fee-note">Candidate-funded &middot; Flat-fee &middot; Performance options</div>
+            <a href="#contact" class="card-cta">Represent My Career &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+      <div class="container">
+        <p class="section-label reveal">03 &mdash; Services</p>
+        <h2 class="section-headline reveal">What we do, and how we do it.</h2>
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h4>Executive Search</h4>
+            <p>Retained and hybrid search for VP through C-suite roles across all major industries.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="18"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            </div>
+            <h4>Board &amp; Advisory Placement</h4>
+            <p>Independent director and advisory board sourcing for public and private companies.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h4>Career Representation</h4>
+            <p>Agent-model career management for senior executives navigating their next move.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <h4>Compensation Negotiation</h4>
+            <p>Offer structuring, equity analysis, and counteroffer strategy that maximizes your value.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h4>Executive Branding</h4>
+            <p>LinkedIn, bio, and narrative positioning that makes you the obvious choice.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h4>Market Intelligence</h4>
+            <p>Competitive talent mapping and compensation benchmarking for informed decisions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries -->
+    <section class="industries" id="industries">
+      <div class="container">
+        <p class="section-label reveal">04 &mdash; Industries</p>
+        <h2 class="section-headline reveal">Deep expertise. Not generalists with a website.</h2>
+        <div class="industries-tags reveal">
+          <span class="industry-tag">Technology &amp; SaaS</span>
+          <span class="industry-tag">Healthcare &amp; Life Sciences</span>
+          <span class="industry-tag">Financial Services &amp; FinTech</span>
+          <span class="industry-tag">Private Equity &amp; Venture</span>
+          <span class="industry-tag">Professional Services</span>
+          <span class="industry-tag">Consumer &amp; Retail</span>
+          <span class="industry-tag">Industrial &amp; Manufacturing</span>
+          <span class="industry-tag">Nonprofit &amp; Mission-Driven</span>
+        </div>
+        <p class="industries-note reveal">We maintain active networks in each vertical&thinsp;&mdash;&thinsp;not just keyword searches. Our consultants have worked in the industries they recruit for.</p>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="process">
+      <div class="container">
+        <p class="section-label reveal">05 &mdash; Our Process</p>
+        <h2 class="section-headline reveal">How we get it done.</h2>
+        <div class="process-tabs reveal">
+          <button class="process-tab active" data-tab="employers">For Employers</button>
+          <button class="process-tab" data-tab="executives">For Executives</button>
+        </div>
+        <div class="process-content active" id="tab-employers">
+          <div class="process-steps">
+            <div class="process-step reveal">
+              <div class="step-number">01</div>
+              <div class="step-content">
+                <h4>Discovery</h4>
+                <p>We learn your business, team dynamics, and the role's true success metrics&thinsp;&mdash;&thinsp;not just a job description.</p>
+              </div>
+            </div>
+            <div class="process-step reveal">
+              <div class="step-number">02</div>
+              <div class="step-content">
+                <h4>Market Mapping</h4>
+                <p>We identify every viable candidate in the market, including those who aren't looking and aren't accessible to your internal team.</p>
+              </div>
+            </div>
+            <div class="process-step reveal">
+              <div class="step-number">03</div>
+              <div class="step-content">
+                <h4>Vetting &amp; Presentation</h4>
+                <p>3&ndash;5 deeply qualified, reference-checked candidates. No resume floods. No wasted interviews.</p>
+              </div>
+            </div>
+            <div class="process-step reveal">
+              <div class="step-number">04</div>
+              <div class="step-content">
+                <h4>Close &amp; Onboard</h4>
+                <p>We stay through offer, negotiation, and day one. Our job isn't done until your new leader is seated.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="process-content" id="tab-executives">
+          <div class="process-steps">
+            <div class="process-step reveal">
+              <div class="step-number">01</div>
+              <div class="step-content">
+                <h4>Clarity Session</h4>
+                <p>Goals, timeline, compensation target, and non-negotiables. We align on what success looks like before we start.</p>
+              </div>
+            </div>
+            <div class="process-step reveal">
+              <div class="step-number">02</div>
+              <div class="step-content">
+                <h4>Positioning</h4>
+                <p>Brand audit, narrative development, LinkedIn and bio optimization. We make you the obvious choice on paper before a single outreach.</p>
+              </div>
+            </div>
+            <div class="process-step reveal">
+              <div class="step-number">03</div>
+              <div class="step-content">
+                <h4>Targeted Outreach</h4>
+                <p>We activate your network and ours on your behalf&thinsp;&mdash;&thinsp;targeting roles and decision-makers that match your criteria.</p>
+              </div>
+            </div>
+            <div class="process-step reveal">
+              <div class="step-number">04</div>
+              <div class="step-content">
+                <h4>Negotiation &amp; Landing</h4>
+                <p>We represent you through the offer process&thinsp;&mdash;&thinsp;compensation, equity, title, and terms. You accept with confidence.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results" id="results">
+      <div class="container">
+        <p class="section-label reveal">06 &mdash; Results</p>
+        <h2 class="section-headline reveal">Numbers don't lie. Neither do we.</h2>
+        <div class="stats-bar reveal">
+          <div class="stat">
+            <div class="stat-number">94%</div><!-- [PLACEHOLDER] -->
+            <div class="stat-label">Search assignments filled</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">$220K</div><!-- [PLACEHOLDER] -->
+            <div class="stat-label">Average compensation for career clients</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">28</div><!-- [PLACEHOLDER] -->
+            <div class="stat-label">Median days to offer for career clients</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">87%</div><!-- [PLACEHOLDER] -->
+            <div class="stat-label">Clients who refer us within 12 months</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Network Image -->
+    <div class="section-image reveal">
+      <img src="IMG_9753.jpg" alt="Tracey McCotter dining with executive clients" loading="lazy">
+    </div>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <p class="section-label reveal">07 &mdash; What Clients Say</p>
+        <div class="testimonials-grid">
+          <div class="testimonial-card reveal">
+            <blockquote>They presented three candidates in three weeks. All three were stronger than anyone we'd seen in six months of looking internally. We hired two of them.</blockquote>
+            <cite>
+              <!-- [PLACEHOLDER] -->
+              <strong>Chief People Officer</strong>
+              Series D Technology Company
+            </cite>
+          </div>
+          <div class="testimonial-card reveal">
+            <blockquote>I didn't know this kind of service existed. They negotiated $40K more than the initial offer plus an equity refresh. The fee paid for itself in month two.</blockquote>
+            <cite>
+              <!-- [PLACEHOLDER] -->
+              <strong>VP of Marketing &rarr; Startup CRO</strong>
+              Fortune 500 to Series B
+            </cite>
+          </div>
+          <div class="testimonial-card reveal">
+            <blockquote>Every recruiter I ever worked with was working for someone else. For the first time, I had someone in my corner. The difference was immediate.</blockquote>
+            <cite>
+              <!-- [PLACEHOLDER] -->
+              <strong>Chief Financial Officer</strong>
+              Healthcare System
+            </cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <p class="section-label reveal">08 &mdash; Let's Talk</p>
+        <h2 class="section-headline reveal">Whether you're building a team or your career&thinsp;&mdash;&thinsp;start here.</h2>
+        <div class="contact-image reveal">
+          <img src="IMG_9768.jpeg" alt="Tracey McCotter meeting with a client" loading="lazy">
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <p>We work with companies seeking exceptional leadership and executives seeking their next chapter. Whichever side of the table you're on, the first step is the same: a conversation.</p>
+            <ul class="contact-details">
+              <!-- [PLACEHOLDER] -->
+              <li>Email: <a href="mailto:tmccotter2@yahoo.com">tmccotter2@yahoo.com</a></li>
+              <li>Phone: <a href="tel:+17605468839">(760) 546-8839</a></li>
+              <li>Location: San Diego, CA</li>
+              <li>LinkedIn: <a href="#" target="_blank" rel="noopener">VERTECCO on LinkedIn</a></li>
+            </ul>
+            <div class="trusted-by">
+              <!-- [PLACEHOLDER] -->
+              <p>Trusted by executives at</p>
+              <div class="trusted-logos">
+                <span>GOOGLE</span>
+                <span>AMAZON</span>
+                <span>CITI</span>
+                <span>BOEING</span>
+                <span>DELOITTE</span>
+              </div>
+            </div>
+          </div>
+          <div class="reveal">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required placeholder="Your full name">
+                <span class="error-msg" id="nameError">Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="you@company.com">
+                <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+              </div>
+              <div class="form-group">
+                <label>I am a...</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="type" value="employer" checked>
+                    Company / Employer
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="type" value="candidate">
+                    Executive / Candidate
+                  </label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="message">Tell us more</label>
+                <textarea id="message" name="message" required placeholder="What are you looking for?"></textarea>
+                <span class="error-msg" id="messageError">Please enter a message.</span>
+              </div>
+              <button type="submit" class="btn-submit">Start the Conversation &rarr;</button>
+            </form>
+            <div class="form-success" id="formSuccess">
+              <h4>Message received.</h4>
+              <p>We'll be in touch within 24 hours. In the meantime, clear your calendar&thinsp;&mdash;&thinsp;things are about to move.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <!-- [PLACEHOLDER] -->
+          <div class="nav-logo">VERTEC<span>CO</span></div>
+          <p class="footer-tagline">We represent the talent. We find the talent. You win either way.</p>
+        </div>
+        <ul class="footer-nav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="footer-social">
+          <!-- [PLACEHOLDER] -->
+          <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="mailto:tmccotter2@yahoo.com" aria-label="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <!-- [PLACEHOLDER] -->
+        <span>&copy; 2025 VERTECCO. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================
+    // NAVIGATION — Scroll effect
+    // ============================================
+    const nav = document.querySelector('.nav');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // ============================================
+    // MOBILE NAV TOGGLE
+    // ============================================
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navLinks.classList.toggle('open');
+      document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+    });
+
+    function closeNav() {
+      navToggle.classList.remove('active');
+      navLinks.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ============================================
+    // SCROLL REVEAL (IntersectionObserver)
+    // ============================================
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          // Stagger animation slightly for elements entering at the same time
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ============================================
+    // PROCESS TABS
+    // ============================================
+    const processTabs = document.querySelectorAll('.process-tab');
+    const processContents = document.querySelectorAll('.process-content');
+
+    processTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+
+        processTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        processContents.forEach(content => {
+          content.classList.remove('active');
+          if (content.id === `tab-${target}`) {
+            content.classList.add('active');
+            // Re-trigger reveal for newly visible steps
+            content.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+              revealObserver.observe(el);
+            });
+          }
+        });
+      });
+    });
+
+    // ============================================
+    // CONTACT FORM VALIDATION
+    // ============================================
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function showError(inputId, errorId) {
+      document.getElementById(inputId).classList.add('error');
+      document.getElementById(errorId).classList.add('visible');
+    }
+
+    function clearError(inputId, errorId) {
+      document.getElementById(inputId).classList.remove('error');
+      document.getElementById(errorId).classList.remove('visible');
+    }
+
+    // Clear errors on input
+    ['name', 'email', 'message'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        clearError(id, id + 'Error');
+      });
+    });
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name) { showError('name', 'nameError'); valid = false; }
+      if (!email || !isValidEmail(email)) { showError('email', 'emailError'); valid = false; }
+      if (!message) { showError('message', 'messageError'); valid = false; }
+
+      if (valid) {
+        contactForm.style.display = 'none';
+        formSuccess.classList.add('visible');
+      }
+    });
+
+    // ============================================
+    // SMOOTH SCROLL for CTA links (fallback)
+    // ============================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ============================================
+    // PASSWORD GATE
+    // ============================================
+    function checkPassword(e) {
+      e.preventDefault();
+      const input = document.getElementById('pwInput');
+      if (input.value === 'H!reme') {
+        document.getElementById('pwGate').classList.add('hidden');
+        document.body.style.overflow = '';
+        sessionStorage.setItem('pw_ok', '1');
+      } else {
+        input.classList.add('pw-error');
+        input.value = '';
+        setTimeout(() => input.classList.remove('pw-error'), 500);
+      }
+      return false;
+    }
+
+    // Check if already authenticated this session
+    if (sessionStorage.getItem('pw_ok') === '1') {
+      document.getElementById('pwGate').classList.add('hidden');
+    } else {
+      document.body.style.overflow = 'hidden';
+    }
+  </script>
+
+</body>
+</html>

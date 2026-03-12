@@ -1,0 +1,7 @@
+node_modules/
+screenshot-sections.js
+ss-*.png
+screenshot-*.png
+*.pdf
+package.json
+package-lock.json
